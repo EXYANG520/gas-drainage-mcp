@@ -22,7 +22,7 @@ Cline / Continue 等支持 MCP 的 AI 客户端可以直接调用。
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-name>/gas-drainage-mcp.git
+git clone https://github.com/EXYANG520/gas-drainage-mcp.git
 cd gas-drainage-mcp
 python gas_mcp.py --base-url http://127.0.0.1:8000
 ```
