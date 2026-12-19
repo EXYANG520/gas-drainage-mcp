@@ -1,0 +1,42 @@
+{
+  "name": "gas-drainage-mcp",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness plugin + MCP server for coal-mine borehole gas drainage monitoring / digital twin / diagnosis / optimization (read-only & dry-run tools).",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "gas_mcp.py",
+    "skills",
+    "client_configs",
+    "tests",
+    "README.md",
+    "requirements.txt"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "mcp-server",
+    "gas-drainage",
+    "coal-mine",
+    "digital-twin"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EXYANG520/gas-drainage-mcp.git"
+  },
+  "homepage": "https://github.com/EXYANG520/gas-drainage-mcp",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

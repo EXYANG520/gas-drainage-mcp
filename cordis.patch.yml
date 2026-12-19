@@ -1,0 +1,31 @@
+# gas-drainage-mcp · DeepSeek Harness (DSH) bundle patch
+# 这是一个「承载器」插件：自己不实现工具，而是挂载 DSH 内置的
+#   · @deepseek-ai/dsh-mcp-client       → 启动本包内的 gas_mcp.py（stdio MCP）
+#   · @deepseek-ai/dsh-skill-filesystem → 引入本包 skills/ 下的 SKILL.md
+#
+# 安装（DSH 桌面端：插件 → 添加插件；或命令行）：
+#   dsh plugin --profile desktop add github:EXYANG520/gas-drainage-mcp
+# 注意：gas_mcp.py 需要 Python 3.9+；若 DSH 环境里找不到 python，
+#       设置环境变量 GAS_DRAINAGE_PYTHON 指向 python.exe（如 D:/anaconda/envs/tes/python.exe），
+#       或在 DSH 插件配置里把 command 改成绝对路径。
+- insert:
+    - id: mcp-gas-drainage
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: gas-drainage
+        transport: stdio
+        command: !!js process.env.GAS_DRAINAGE_PYTHON || 'python'
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('gas-drainage-mcp/package.json')), 'gas_mcp.py')
+        env:
+          GAS_API_BASE: 'http://127.0.0.1:8000'
+        toolCallTimeoutMs: 300000
+        startupTimeoutMs: 30000
+        failOnStartupError: false
+
+    - id: gas-drainage-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: gas-drainage-plugin
+        includeDefaultRoots: true
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('gas-drainage-mcp/package.json')), 'skills')

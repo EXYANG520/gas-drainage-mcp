@@ -19,7 +19,27 @@ Cline / Continue 等支持 MCP 的 AI 客户端可以直接调用。
 3. 若后端不在本机/端口不同：设置环境变量 `GAS_API_BASE=http://<host>:<port>` 或
    启动参数 `--base-url http://<host>:<port>`
 
-## 快速开始
+## DeepSeek Harness (DSH) 插件直接安装
+
+本仓库同时是一个 **DeepSeek Harness bundle 插件**（`package.json` 的 `dsh.bundle.patch` 指向
+`cordis.patch.yml`）。插件本身是一个薄承载器：
+
+- 挂载 DSH 内置 `@deepseek-ai/dsh-mcp-client` → 用 Python 启动本包内 `gas_mcp.py`（stdio MCP）；
+- 挂载 DSH 内置 `@deepseek-ai/dsh-skill-filesystem` → 引入 `skills/gas-drainage/SKILL.md`（等价于 Skill）。
+
+安装（DSH 桌面端）：
+- 左侧 **插件 → 添加插件**，填 `github:EXYANG520/gas-drainage-mcp`（或本地解压目录 / tgz）；
+- 或命令行：`dsh plugin --profile desktop add github:EXYANG520/gas-drainage-mcp`
+- 安装后**重启 DeepSeek Harness**；新会话工具名前缀 `mcp__gas-drainage__*`。
+
+前置/配置：
+- 本机 Python 3.9+（`gas_mcp.py` 只用标准库）；DSH 环境里若找不到 `python`，设置环境变量
+  `GAS_DRAINAGE_PYTHON=D:/anaconda/envs/tes/python.exe` 后重启 DSH，或安装后在 DSH 插件配置把
+  `command` 改成 python.exe 绝对路径；
+- 本机业务后端需运行在 `GAS_API_BASE`（默认 `http://127.0.0.1:8000`）；
+- 仍是只读/dry-run 工具，无写阀工具。
+
+## 快速开始（直接作为 MCP Server / Claude Code / Claude Desktop / Cursor 使用）
 
 ```bash
 git clone https://github.com/EXYANG520/gas-drainage-mcp.git
@@ -123,6 +143,11 @@ git push -u origin main
 ```
 gas-drainage-mcp/
 ├── gas_mcp.py                  # MCP stdio server（stdlib only）
+├── package.json                # DSH bundle 插件清单（dsh.bundle.patch → cordis.patch.yml）
+├── cordis.patch.yml            # DSH patch：挂载 dsh-mcp-client + dsh-skill-filesystem
+├── lib/index.js                # 最小 DSH carrier 入口
+├── skills/gas-drainage/
+│   └── SKILL.md                # DSH bundled skill（MCP 工具使用说明）
 ├── requirements.txt            # 仅标准库（空依赖说明）
 ├── README.md
 ├── .gitignore
