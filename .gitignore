@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+validation_output/
+*.db
+*.sqlite
+*.npy
+*.mat

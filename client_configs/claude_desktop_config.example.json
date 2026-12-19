@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gas-drainage": {
+      "command": "D:/anaconda/envs/tes/python.exe",
+      "args": ["D:/path/to/gas-drainage-mcp/gas_mcp.py"],
+      "env": {
+        "GAS_API_BASE": "http://127.0.0.1:8000"
+      }
+    }
+  }
+}

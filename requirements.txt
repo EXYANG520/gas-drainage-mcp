@@ -1,0 +1,2 @@
+# 本 MCP Server 只使用 Python 3.9+ 标准库（urllib/json/argparse...），无需 pip install 第三方包。
+# 如果你的环境需要显式声明，可保留本文件为空依赖。
